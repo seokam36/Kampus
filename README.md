@@ -54,7 +54,63 @@ Claude Code를 활용해 바이브 코딩으로 만든 1인 학습 프로젝트�
 
 작업은 `계획 → 구현 → 테스트 → 리뷰 → 배포` 순서로 진행했고, 단계마다 역할을 나눈 AI 에이전트를 썼습니다.
 
+```mermaid
+flowchart LR
+    me(["👤 기능 요청"]) --> planner
+
+    subgraph agents["🤖 Claude Code 에이전트"]
+        direction LR
+        planner["📋 planner<br/>완료 조건 정리"]
+        research["🔍 research<br/>공식 문서 확인"]
+        build["🛠️ build<br/>코드 구현"]
+        tester["🧪 tester<br/>테스트 작성·실행"]
+        review["👀 review<br/>코드 검토"]
+        deploy["🚀 deploy<br/>배포 설정"]
+    end
+
+    planner --> ok1{"✅ 승인"}
+    ok1 --> research
+    research --> build
+    build --> tester
+    tester -->|실패| build
+    tester -->|통과| review
+    review -->|필수 수정| build
+    review -->|통과| ok2{"✅ 커밋 승인"}
+    ok2 --> deploy
+    deploy --> live(["🌐 운영 서버"])
+
+    classDef agent fill:#eef0fb,stroke:#3b45b5,color:#26345f
+    classDef gate fill:#fff7e0,stroke:#d9a400,color:#5a4500
+    class planner,research,build,tester,review,deploy agent
+    class ok1,ok2 gate
+```
+
+- 에이전트마다 할 일과 쓸 수 있는 도구를 나눴습니다. 예를 들어 review는 코드를 읽기만 하고 고치지 않습니다.
+- 테스트가 실패하거나 리뷰에서 필수 수정이 나오면 build로 돌아가 고친 뒤 다시 검사합니다.
+- 계획, 커밋, 배포는 사람이 확인하고 승인해야 다음으로 넘어갑니다.
+
 ## 주요 기능
+
+<table>
+  <tr>
+    <td align="center"><b>학교별 게시판</b></td>
+    <td align="center"><b>비자 후기 통계</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/board.png" alt="학교별 게시판 화면" width="400"></td>
+    <td><img src="docs/images/visa-stats.png" alt="비자 후기 통계 화면" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>중고거래·나눔</b></td>
+    <td align="center"><b>AI 챗봇</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/market.png" alt="중고거래 목록 화면" width="400"></td>
+    <td><img src="docs/images/chatbot.png" alt="중고 글 AI 챗봇 화면" width="400"></td>
+  </tr>
+</table>
+
+<sub>화면의 글·닉네임·숫자는 캡처용 예시 데이터입니다.</sub>
 
 | 기능 | 설명 |
 |---|---|
