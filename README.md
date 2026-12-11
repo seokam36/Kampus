@@ -36,7 +36,14 @@ Claude Code를 활용해 바이브 코딩으로 만든 1인 학습 프로젝트�
 - 테스트가 실패하거나 리뷰에서 필수 수정이 나오면 build로 돌아가 고친 뒤 다시 검사합니다.
 - 계획, 커밋, 배포는 사람이 확인하고 승인해야 다음으로 넘어갑니다.
 
-**에이전트 설정 파일** (각 에이전트의 역할·쓸 수 있는 도구·지침을 적은 문서): [planner](.claude/agents/planner.md) · [research](.claude/agents/research.md) · [build](.claude/agents/build.md) · [tester](.claude/agents/tester.md) · [review](.claude/agents/review.md) · [deploy](.claude/agents/deploy.md)
+**에이전트 설정 파일** (각 에이전트의 역할·쓸 수 있는 도구·지침을 적은 문서)
+
+- [planner](.claude/agents/planner.md): 완료 조건 정리
+- [research](.claude/agents/research.md): 공식 문서 확인
+- [build](.claude/agents/build.md): 코드 구현
+- [tester](.claude/agents/tester.md): 테스트 작성·실행
+- [review](.claude/agents/review.md): 코드 검토
+- [deploy](.claude/agents/deploy.md): 배포 설정
 
 작업 규칙은 [CLAUDE.md](CLAUDE.md)에 정리해 두었습니다.
 
