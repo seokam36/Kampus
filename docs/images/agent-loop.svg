@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <style>
+    .track { fill: none; stroke: #b9c0ec; stroke-width: 3; stroke-dasharray: 10 10; animation: spin 2.5s linear infinite; }
+    @keyframes spin { to { stroke-dashoffset: -40; } }
+    .node rect { fill: #ffffff; stroke: #3b45b5; stroke-width: 2; }
+    .name { font-size: 17px; font-weight: 700; fill: #26345f; text-anchor: middle; }
+    .desc { font-size: 13px; fill: #5b6487; text-anchor: middle; }
+    .gate rect { fill: #fff7e0; stroke: #d9a400; stroke-width: 1.5; }
+    .gate text { font-size: 13px; font-weight: 700; fill: #5a4500; text-anchor: middle; }
+    .retry { fill: none; stroke: #e0703a; stroke-width: 2; stroke-dasharray: 6 5; }
+    .retry-label { font-size: 12px; font-weight: 700; fill: #c4561f; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="retry-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e0703a"/>
+    </marker>
+  </defs>
+
+  <!-- 배경 카드 (깃허브 다크 모드에서도 보이게) -->
+  <rect x="4" y="4" width="712" height="532" rx="24" fill="#f6f7fd" stroke="#dfe2f5"/>
+
+  <!-- 원형 트랙: 점선이 시계 방향으로 흐른다 -->
+  <path id="loop" class="track" d="M360,80 A190,190 0 0 1 360,460 A190,190 0 0 1 360,80"/>
+
+  <!-- 트랙 위 화살촉 (시계 방향) -->
+  <g fill="#3b45b5">
+    <path d="M-7,-7 L7,0 L-7,7 z" transform="translate(455,105.5) rotate(30)"/>
+    <path d="M-7,-7 L7,0 L-7,7 z" transform="translate(550,270) rotate(90)"/>
+    <path d="M-7,-7 L7,0 L-7,7 z" transform="translate(455,434.5) rotate(150)"/>
+    <path d="M-7,-7 L7,0 L-7,7 z" transform="translate(265,434.5) rotate(210)"/>
+    <path d="M-7,-7 L7,0 L-7,7 z" transform="translate(170,270) rotate(270)"/>
+    <path d="M-7,-7 L7,0 L-7,7 z" transform="translate(265,105.5) rotate(330)"/>
+  </g>
+
+  <!-- 트랙을 따라 도는 점 -->
+  <circle r="8" fill="#3b45b5">
+    <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion>
+  </circle>
+  <circle r="14" fill="#3b45b5" opacity="0.18">
+    <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion>
+  </circle>
+
+  <!-- 다시 build로 돌아가는 길 -->
+  <path class="retry" d="M395,428 Q455,430 488,392" marker-end="url(#retry-head)"/>
+  <text class="retry-label" x="428" y="410">실패</text>
+  <path class="retry" d="M262,350 Q360,300 456,350" marker-end="url(#retry-head)"/>
+  <text class="retry-label" x="360" y="312">필수 수정</text>
+
+  <!-- 가운데 -->
+  <text x="360" y="228" text-anchor="middle" font-size="30">🤖</text>
+  <text x="360" y="258" text-anchor="middle" font-size="18" font-weight="800" fill="#26345f">Claude Code 에이전트</text>
+  <text x="360" y="280" text-anchor="middle" font-size="13" fill="#5b6487">기능 하나마다 한 바퀴</text>
+
+  <!-- 에이전트 6개 (원 위에 배치) -->
+  <g class="node"><rect x="295" y="52" width="130" height="56" rx="14"/>
+    <text class="name" x="360" y="77">📋 planner</text><text class="desc" x="360" y="96">완료 조건 정리</text></g>
+  <g class="node"><rect x="459.5" y="147" width="130" height="56" rx="14"/>
+    <text class="name" x="524.5" y="172">🔍 research</text><text class="desc" x="524.5" y="191">공식 문서 확인</text></g>
+  <g class="node"><rect x="459.5" y="337" width="130" height="56" rx="14"/>
+    <text class="name" x="524.5" y="362">🛠️ build</text><text class="desc" x="524.5" y="381">코드 구현</text></g>
+  <g class="node"><rect x="295" y="432" width="130" height="56" rx="14"/>
+    <text class="name" x="360" y="457">🧪 tester</text><text class="desc" x="360" y="476">테스트 작성·실행</text></g>
+  <g class="node"><rect x="130.5" y="337" width="130" height="56" rx="14"/>
+    <text class="name" x="195.5" y="362">👀 review</text><text class="desc" x="195.5" y="381">코드 검토</text></g>
+  <g class="node"><rect x="130.5" y="147" width="130" height="56" rx="14"/>
+    <text class="name" x="195.5" y="172">🚀 deploy</text><text class="desc" x="195.5" y="191">배포 설정</text></g>
+
+  <!-- 사람이 승인하는 지점 -->
+  <g class="gate"><rect x="472" y="52" width="74" height="26" rx="13"/><text x="509" y="70">✅ 승인</text></g>
+  <g class="gate"><rect x="30" y="257" width="104" height="26" rx="13"/><text x="82" y="275">✅ 커밋 승인</text></g>
+</svg>
