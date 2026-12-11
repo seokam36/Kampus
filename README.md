@@ -97,15 +97,74 @@ Claude Code를 활용해 바이브 코딩으로 만든 1인 학습 프로젝트�
 
 ## 기술 스택
 
-| 구분 | 기술 |
-|---|---|
-| 백엔드 | Java 21, Spring Boot 4.1, Spring Security(JWT), Spring Data JPA, Flyway |
-| 데이터 | PostgreSQL 17, Redis 8, Amazon S3 |
-| 웹·앱 | Flutter 3.50 (웹과 안드로이드가 같은 코드 사용) |
-| 외부 API | Gemini(챗봇), Google Cloud Vision(허가서 판독·사진 검사), Firebase Cloud Messaging(푸시) |
-| 인프라 | AWS EC2, Docker Compose, nginx, Cloudflare DNS, Let's Encrypt |
-| CI/CD | GitHub Actions, Docker Hub |
-| 테스트 | JUnit 5, Testcontainers, Flutter Test, Playwright, k6 |
+<table>
+<tr>
+<td width="90"><b>백엔드</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=java,spring&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square" alt="Java 21">
+<img src="https://img.shields.io/badge/Spring_Boot_4.1-6DB33F?style=flat-square" alt="Spring Boot 4.1">
+<img src="https://img.shields.io/badge/Spring_Security_(JWT)-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" alt="Spring Security (JWT)">
+<img src="https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square" alt="Spring Data JPA">
+<img src="https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white" alt="Flyway">
+</td>
+</tr>
+<tr>
+<td width="90"><b>데이터</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=postgres,redis,aws&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/PostgreSQL_17-4169E1?style=flat-square" alt="PostgreSQL 17">
+<img src="https://img.shields.io/badge/Redis_8-DC382D?style=flat-square" alt="Redis 8">
+<img src="https://img.shields.io/badge/Amazon_S3-569A31?style=flat-square&logo=amazons3&logoColor=white" alt="Amazon S3">
+</td>
+</tr>
+<tr>
+<td width="90"><b>웹·앱</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=flutter,dart&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/Flutter_3.50-02569B?style=flat-square" alt="Flutter 3.50">
+<img src="https://img.shields.io/badge/웹·안드로이드_같은_코드-555555?style=flat-square" alt="웹·안드로이드 같은 코드">
+</td>
+</tr>
+<tr>
+<td width="90"><b>외부 API</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=gcp,firebase&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/Gemini_(챗봇)-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini (챗봇)">
+<img src="https://img.shields.io/badge/Google_Cloud_Vision-4285F4?style=flat-square&logo=googlecloud&logoColor=white" alt="Google Cloud Vision">
+<img src="https://img.shields.io/badge/Firebase_Cloud_Messaging_(푸시)-DD2C00?style=flat-square&logo=firebase&logoColor=white" alt="Firebase Cloud Messaging (푸시)">
+</td>
+</tr>
+<tr>
+<td width="90"><b>인프라</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=aws,docker,nginx,cloudflare&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/AWS_EC2-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" alt="AWS EC2">
+<img src="https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose">
+<img src="https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="nginx">
+<img src="https://img.shields.io/badge/Cloudflare_DNS-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare DNS">
+<img src="https://img.shields.io/badge/Let's_Encrypt-003A70?style=flat-square&logo=letsencrypt&logoColor=white" alt="Let's Encrypt">
+</td>
+</tr>
+<tr>
+<td width="90"><b>CI/CD</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=githubactions,docker&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+<img src="https://img.shields.io/badge/Docker_Hub-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Hub">
+</td>
+</tr>
+<tr>
+<td width="90"><b>테스트</b></td>
+<td>
+<img src="https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5">
+<img src="https://img.shields.io/badge/Testcontainers-2496ED?style=flat-square" alt="Testcontainers">
+<img src="https://img.shields.io/badge/Flutter_Test-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter Test">
+<img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright">
+<img src="https://img.shields.io/badge/k6-7D64FF?style=flat-square&logo=k6&logoColor=white" alt="k6">
+</td>
+</tr>
+</table>
 
 ## 서비스 아키텍처
 
