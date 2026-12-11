@@ -1,8 +1,43 @@
 # Kampus - 외국인 유학생 커뮤니티
 
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.1-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS_EC2·S3-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
 같은 학교 유학생 선배들의 경험이 쌓이는 커뮤니티입니다. 학교별 게시판, 비자 후기와 일정 알림, 중고거래를 웹과 안드로이드 앱에서 쓸 수 있습니다.
 
 🔗 **사이트**: [kampus.seokam36.com](https://kampus.seokam36.com)
+
+## 부하 테스트
+
+운영 서버(EC2 t3.micro 1대)에 k6로 동시 사용자를 늘려 가며 요청을 보냈습니다.
+
+```mermaid
+xychart-beta
+    title "초당 처리량 (막대: 고치기 전, 선: 고친 후)"
+    x-axis "동시 사용자" ["80명", "160명", "320명"]
+    y-axis "초당 요청 수" 0 --> 350
+    bar [79.3, 68.9, 103.5]
+    line [79.1, 158.7, 316.6]
+```
+
+| 동시 사용자 | 고치기 전 (초당 / p95 / 실패) | 고친 후 (초당 / p95 / 실패) |
+|---|---|---|
+| 80명 | 79 / 11ms / 0% | 79 / 26ms / 0% |
+| 160명 | 69 / **6,051ms** / 1.21% | **159 / 16ms / 0%** |
+| 320명 | 104 / **7,275ms** / 0.95% | **317 / 21ms / 0%** |
+
+- **문제**: 160명부터 사용자가 늘어도 처리량이 오르지 않고, 일부 요청은 60초 동안 응답이 없었습니다.
+- **원인**: nginx가 요청마다 앱 연결을 새로 만들고 끊어서, 리눅스의 연결 기록표(conntrack)가 꽉 차 새 연결을 버렸습니다.
+- **해결**: nginx가 앱 연결을 재사용하도록(upstream keepalive) 바꿨습니다.
+- **결과**: 같은 조건에서 320명까지 실패 0%, 처리량 약 3배. 더 올려 보니 초당 약 900건까지 버텼습니다.
+
+자세한 측정 기록: [docs/loadtest.md](docs/loadtest.md)
 
 ## 프로젝트 소개
 
